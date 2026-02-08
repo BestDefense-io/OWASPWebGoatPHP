@@ -1,4 +1,13 @@
 <?php
+// Security Headers Configuration
+if (!defined('SECURITY_HEADERS_SET')) {
+    define('SECURITY_HEADERS_SET', true);
+    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Content-Type-Options: nosniff');
+    header('X-XSS-Protection: 1; mode=block');
+    header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self';");
+}
 jf::import("config/setup"); //setup on first run INITIALSETUP
 #####################################################################
 ### this is the application configuration file, please configure  ###
