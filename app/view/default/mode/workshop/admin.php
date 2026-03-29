@@ -125,8 +125,8 @@
                 <div class="hidden" id="delete-user-content">
                     <form class="form-inline" role="form" method="POST" id="" action="user/delete">
                         <div class="form-group">
-                            <label for="username" class="sr-only">User Name:</label>
-                            <input type="text" class="form-control" name="username" id="username" placeholder="User Name">
+                            <label for="delete-username" class="sr-only">User Name:</label>
+                            <input type="text" class="form-control" name="username" id="delete-username" placeholder="User Name">
                         </div>
                         <input type="submit" name="submit" value="Delete" class="btn btn-default">
                     </form>
