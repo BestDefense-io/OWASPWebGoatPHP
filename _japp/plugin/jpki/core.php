@@ -388,28 +388,28 @@ class JpkiCorePlugin extends BasePluginClass
 	function Encrypt_Public($Data, $PublicKey)
 	{
 		$out = '';
-		openssl_public_encrypt ( $Data, $out, $PublicKey );
+  openssl_public_encrypt ( $Data, $out, $PublicKey, OPENSSL_PKCS1_OAEP_PADDING );
 		return $out;
 	}
 
 	function Encrypt_Private($Data, $PrivateKey)
 	{
 		$out = '';
-		openssl_private_encrypt ( $Data, $out, $PrivateKey );
+  openssl_private_encrypt ( $Data, $out, $PrivateKey, OPENSSL_PKCS1_PADDING );
 		return $out;
 	}
 
 	function Decrypt_Public($Data, $PublicKey)
 	{
 		$out = '';
-		openssl_public_decrypt ( $Data, $out, $PublicKey );
+  openssl_public_decrypt ( $Data, $out, $PublicKey, OPENSSL_PKCS1_PADDING );
 		return $out;
 	}
 
 	function Decrypt_Private($Data, $PrivateKey)
 	{
 		$out = '';
-		openssl_private_decrypt ( $Data, $out, $PrivateKey );
+  openssl_private_decrypt ( $Data, $out, $PrivateKey, OPENSSL_PKCS1_OAEP_PADDING );
 		return $out;
 	}
 
