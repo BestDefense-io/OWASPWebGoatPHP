@@ -65,7 +65,7 @@ foreach ($this->Roles as $P)
 </div>
 <b>New Role:</b><br />
 Title: <input type='text' id="in_title" name='Title'> Description: <input type='text'
-	size="40" id="in_title" name='Description' 2/> <input type='submit' value='Add' /></form>
+ size="40" id="in_description" name='Description' /> <input type='submit' value='Add' /></form>
 <script>
 	$(".pid").click(function()
 			{
