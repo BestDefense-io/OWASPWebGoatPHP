@@ -28,12 +28,14 @@ abstract class LibDbBaseTest extends JDbTest
 		$r=$insDb->prepare("INSERT INTO {$this->TablePrefix()}users (Username, Password, Salt, Protocol) VALUES (?,?,?,?);");
 		$this->assertInstanceOf("\\jf\\BaseDatabaseStatement", $r);
 	
+  $exceptionThrown = false;
 		try
 		{
 			$r=$insDb->prepare("INSERT INTO {$this->TablePrefix()}users (Username, Pasword, Salt, Protocol) VALUES (?,?,?,?);");
-			$this->assertInstanceOf("\\jf\\BaseDatabaseStatement", $r);
-			$this->fail();
-		} catch(Exception $e) { }
+		} catch(Exception $e) {
+			$exceptionThrown = true;
+		}
+		$this->assertTrue($exceptionThrown, "Expected an exception to be thrown for invalid SQL");
 	}
 	function testExec()
 	{
