@@ -339,9 +339,10 @@ class JpkiCorePlugin extends BasePluginClass
 		if (! is_array ( $PublicKeys )) $PublicKeys = array (
 			$PublicKeys 
 		);
-		$Length = openssl_seal ( $Data, $SealedData, $EncryptedKeys, $PublicKeys );
-		return array (
-			"Data" => $SealedData, "Length" => $Length, "EnvelopeKeys" => $EncryptedKeys 
+  $IVs = [];
+		$Length = openssl_seal ( $Data, $SealedData, $EncryptedKeys, $PublicKeys, 'aes-256-cbc', $IVs );
+  return array (
+			"Data" => $SealedData, "Length" => $Length, "EnvelopeKeys" => $EncryptedKeys, "IVs" => $IVs 
 		);
 	}
 
@@ -352,9 +353,9 @@ class JpkiCorePlugin extends BasePluginClass
 	 * @param String $PrivateKey PEM or PrivateKey
 	 * @return String unsealed data
 	 */
-	function UnsealData($SealedData, $EnvelopeKey, $PrivateKey)
+ function UnsealData($SealedData, $EnvelopeKey, $PrivateKey, $IV = '', $CipherMethod = 'aes-256-cbc')
 	{
-		openssl_open ( $SealedData, $out, $EnvelopeKey, $PrivateKey );
+		openssl_open ( $SealedData, $out, $EnvelopeKey, $PrivateKey, $CipherMethod, $IV );
 		return $out;
 	}
 
@@ -385,31 +386,31 @@ class JpkiCorePlugin extends BasePluginClass
 		return $out;
 	}
 
-	function Encrypt_Public($Data, $PublicKey)
+ function Encrypt_Public($Data, $PublicKey)
 	{
 		$out = '';
-		openssl_public_encrypt ( $Data, $out, $PublicKey );
+		openssl_public_encrypt ( $Data, $out, $PublicKey, OPENSSL_PKCS1_OAEP_PADDING );
 		return $out;
 	}
 
-	function Encrypt_Private($Data, $PrivateKey)
+ function Encrypt_Private($Data, $PrivateKey)
 	{
 		$out = '';
-		openssl_private_encrypt ( $Data, $out, $PrivateKey );
+		openssl_private_encrypt ( $Data, $out, $PrivateKey, OPENSSL_PKCS1_PADDING );
 		return $out;
 	}
 
-	function Decrypt_Public($Data, $PublicKey)
+ function Decrypt_Public($Data, $PublicKey)
 	{
 		$out = '';
-		openssl_public_decrypt ( $Data, $out, $PublicKey );
+		openssl_public_decrypt ( $Data, $out, $PublicKey, OPENSSL_PKCS1_PADDING );
 		return $out;
 	}
 
-	function Decrypt_Private($Data, $PrivateKey)
+ function Decrypt_Private($Data, $PrivateKey)
 	{
 		$out = '';
-		openssl_private_decrypt ( $Data, $out, $PrivateKey );
+		openssl_private_decrypt ( $Data, $out, $PrivateKey, OPENSSL_PKCS1_OAEP_PADDING );
 		return $out;
 	}
 
