@@ -125,9 +125,20 @@ $folder_list = array();
 $total_size = 0;
 $file_array = array();
 
-// This fixes a vulnerability listing parent directories with "?folder=../".
-if (count(explode("../", $this_folder."/")) > 1)
-	$this_folder = "";
+// Validate folder path to prevent directory traversal.
+if ($this_folder !== "") {
+	// Reject any path containing traversal sequences
+	if (strpos($this_folder, '..') !== false || strpos($this_folder, "\0") !== false) {
+		$this_folder = "";
+	} else {
+		// Ensure the resolved path is within the current working directory
+		$baseDir = realpath('.');
+		$resolvedFolder = realpath($this_folder);
+		if ($resolvedFolder === false || strpos($resolvedFolder, $baseDir) !== 0) {
+			$this_folder = "";
+		}
+	}
+}
 
 if (empty($_POST['search'])) {
 	/*
@@ -334,9 +345,20 @@ function get_type ($file) {
 function rglob($pattern='*', $flags = 0, $path='')
 {
 	global $this_folder;
+	$baseDir = realpath('.') ?: '.';
     $paths=glob($path.'*', GLOB_MARK|GLOB_ONLYDIR|GLOB_NOSORT);
     $files=glob($path.$pattern, $flags);
-    foreach ($paths as $path) { $files=array_merge($files,rglob($pattern, $flags, $path)); }
+    // Filter out any paths that escape the base directory
+    $files = array_filter($files, function($f) use ($baseDir) {
+        $real = realpath($f);
+        return $real !== false && strpos($real, $baseDir) === 0;
+    });
+    foreach ($paths as $path) {
+        $realPath = realpath($path);
+        if ($realPath !== false && strpos($realPath, $baseDir) === 0) {
+            $files=array_merge($files,rglob($pattern, $flags, $path));
+        }
+    }
     return $files;
 }
 

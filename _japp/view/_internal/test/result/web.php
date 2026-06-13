@@ -162,7 +162,12 @@ function needCoverage($line)
 function linesNeedingCoverage($filename)
 {
 	$outLines=array();
-	$content=file_get_contents($filename);
+	$allowedBase = realpath(jf::root());
+	$realFilename = realpath($filename);
+	if ($realFilename === false || strpos($realFilename, $allowedBase . DIRECTORY_SEPARATOR) !== 0) {
+		return $outLines;
+	}
+	$content=file_get_contents($realFilename);
 	$lines=explode("\n",$content);
 	$number=0;
 	foreach ($lines as $line)
@@ -251,11 +256,22 @@ if ($coverage)
 	#################################
 	# file specific coverage report #
 	#################################
-	if (isset($_GET['file'])) //code coverage report for a single file
+ if (isset($_GET['file'])) //code coverage report for a single file
 	{
+		$requestedFile = $_GET['file'];
+		$filename = realpath(jf::root().$requestedFile);
+		$allowedBase = realpath(jf::root());
+		if ($filename === false || strpos($filename, $allowedBase . DIRECTORY_SEPARATOR) !== 0) {
+			echo "<div>Error: Invalid file path.</div>";
+			return;
+		}
+		// Verify the file is in the coverage data
+		if (!isset($coverage[$filename])) {
+			echo "<div>Error: No coverage data for this file.</div>";
+			return;
+		}
 		echo "<a href='?coverage=1'>Clear Report</a>";
-		echo "<h2>Code Coverage Report for {$_GET['file']}</h2>\n";
-		$filename=jf::root().$_GET['file'];
+		echo "<h2>Code Coverage Report for ".htmlspecialchars($requestedFile)."</h2>\n";
 		$fileCoverage=$coverage[$filename];
 		
 		$linesHavingCoverage=array_keys($fileCoverage);
