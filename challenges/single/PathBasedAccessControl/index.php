@@ -85,14 +85,16 @@ class PathBasedAccessControl extends BaseLesson
 
             $fileName = $_POST['file'];
             $filePath = $allowedDir.$fileName;
+            $realAllowedDir = realpath($allowedDir);
+            $realFilePath = realpath($filePath);
 
-            if (file_exists($filePath)) {
+            if ($realFilePath !== false && strpos($realFilePath, $realAllowedDir . DIRECTORY_SEPARATOR) === 0) {
                 // Add pre tags so that file is displayed in actual format
-                $this->htmlContent .= "$fileName<pre>";
-                $this->htmlContent .= file_get_contents($filePath);
+                $this->htmlContent .= htmlspecialchars($fileName) . "<pre>";
+                $this->htmlContent .= htmlspecialchars(file_get_contents($realFilePath));
                 $this->htmlContent .= "</pre>";
 
-                if (strpos($fileName, "/") != false) {
+                if (strpos($fileName, "/") !== false || strpos($fileName, "..") !== false) {
                     $this->setCompleted(true);
                 }
             } else {
