@@ -4,7 +4,7 @@ if ($this->Result)
     ?>
 * Permission
 <b><?php
-    echo $_POST['Title']?></b>
+    echo htmlspecialchars($_POST['Title'], ENT_QUOTES, 'UTF-8')?></b>
 with ID
 <b><?php
     echo $this->Result?></b>

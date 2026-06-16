@@ -72,9 +72,9 @@ echo $this->Count?></div>
 
 <div style='text-align: center; margin-top: 2px; font-size: small;'>
 <form action="?<?php
-echo $_GET['sort']?>&">Show <input type='text' name='limit' size='3'
+echo htmlspecialchars($_GET['sort'], ENT_QUOTES, 'UTF-8')?>&">Show <input type='text' name='limit' size='3'
 	value="<?php
-echo $_GET['limit'] ? $_GET['limit'] : "20"?>" /> items starting from <input
+echo $_GET['limit'] ? htmlspecialchars($_GET['limit'], ENT_QUOTES, 'UTF-8') : "20"?>" /> items starting from <input
 	type='text' size='4' name='offset'
 	value="<?php
 echo $_GET['offset'] + $_GET['limit']?>" /> <input type='submit'
