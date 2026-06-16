@@ -11,7 +11,7 @@
         ?>
 
         <h2 class="form-signin-heading">Please sign in</h2>
-        <input type="text" class="form-control"  name="Username" placeholder="Username" value="<?php if(isset($this->Username)) echo $this->Username ?>" required autofocus>
+        <input type="text" class="form-control"  name="Username" placeholder="Username" value="<?php if(isset($this->Username)) echo htmlspecialchars($this->Username, ENT_QUOTES, 'UTF-8') ?>" required autofocus>
         <input type="password" class="form-control" name="Password" placeholder="Password" required>
         <label class="checkbox">
             <input type="checkbox" value="remember" name="remember-me"> Remember me

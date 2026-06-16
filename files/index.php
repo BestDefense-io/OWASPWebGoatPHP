@@ -373,7 +373,7 @@ function tpl_footer() {
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>Directory Listing for <?=$this_host."/".breadcrumb($_SERVER['REQUEST_URI'],0) ?></title>
+<title>Directory Listing for <?=htmlspecialchars($this_host."/".breadcrumb($_SERVER['REQUEST_URI'],0), ENT_QUOTES, 'UTF-8') ?></title>
 <style type="text/css">
 body{font-family: "Lucida Grande",Calibri,Arial;font-size: 9pt;color: #333;background: white;}
 a{color: #b00;font-size: 11pt;font-weight: bold;text-decoration: none;}
@@ -395,7 +395,7 @@ tfoot td.cc{margin-top: 20px;}
 tfoot td.cc img{padding: 0;border: none;}
 tfoot a {font-size: 8pt;font-weight: normal;text-decoration: underline;}
 #s {padding: 0px;text-align: right;}
-#s input{width: 65px;border: solid 1px #ddd;color: #999;padding: 5px 5px 5px 27px;background: url("<?=$this_script?>?image=search") no-repeat 3px 3px;}
+#s input{width: 65px;border: solid 1px #ddd;color: #999;padding: 5px 5px 5px 27px;background: url("<?=htmlspecialchars($this_script, ENT_QUOTES, 'UTF-8')?>?image=search") no-repeat 3px 3px;}
 </style>
 </head>
 
@@ -404,7 +404,7 @@ tfoot a {font-size: 8pt;font-weight: normal;text-decoration: underline;}
 	<thead>
 		<tr>
 			<td colspan="2">
-				<?=tpl_header()?>
+    <?=htmlspecialchars(tpl_header(), ENT_QUOTES, 'UTF-8')?>
 			</td>
 			<td id="s">
 				<form action="" method="post">
@@ -430,14 +430,14 @@ tfoot a {font-size: 8pt;font-weight: normal;text-decoration: underline;}
 
 <? if($this_folder): # If this folder is not the folder where pdirl is?>
 		<tr class="folder">
-			<td colspan="3" class="name"><img src="<?=$this_script?>?image=.." alt=".." /> <a href=".."><?=$_['parent_directory']?></a></td>
+   <td colspan="3" class="name"><img src="<?=htmlspecialchars($this_script, ENT_QUOTES, 'UTF-8')?>?image=.." alt=".." /> <a href=".."><?=htmlspecialchars($_['parent_directory'], ENT_QUOTES, 'UTF-8')?></a></td>
 		</tr>
 <? endif; ?>
 <? if($folder_list): ?>
 <? foreach($folder_list as $item) : ?>
 		<tr class="folder">
 			<td colspan="3" class="name">
-			<img src="<?=$this_script?>?image=directory" alt="directory" /> <a href="<?=$item['path']?>/"><?=$item['name']?></a>
+   <img src="<?=htmlspecialchars($this_script, ENT_QUOTES, 'UTF-8')?>?image=directory" alt="directory" /> <a href="<?=htmlspecialchars($item['path'], ENT_QUOTES, 'UTF-8')?>/"><?=htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8')?></a>
 			<?php if (!empty($item['location'])) { ?>
 			<small><?=breadcrumb($item['location'])?></small>
 			<?php } ?>
@@ -448,7 +448,7 @@ tfoot a {font-size: 8pt;font-weight: normal;text-decoration: underline;}
 <? if($file_list): ?>
 <? foreach($file_list as $item) : ?>
 		<tr class="file">
-			<td class="name"><img src="<?=$this_script?>?image=<?=$item['type']?>" alt="<?=$item['type']?>" /><a href="<?=$item['path']?>"><?=$item['name']?></a>
+   <td class="name"><img src="<?=htmlspecialchars($this_script, ENT_QUOTES, 'UTF-8')?>?image=<?=htmlspecialchars($item['type'], ENT_QUOTES, 'UTF-8')?>" alt="<?=htmlspecialchars($item['type'], ENT_QUOTES, 'UTF-8')?>" /><a href="<?=htmlspecialchars($item['path'], ENT_QUOTES, 'UTF-8')?>"><?=htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8')?></a>
 			<?php if (!empty($item['location'])) { ?>
 			<small><?=breadcrumb($item['location'])?></small>
 			<?php } ?>
